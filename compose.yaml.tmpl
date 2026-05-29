@@ -1,0 +1,18 @@
+---
+
+services:
+  app:
+    working_dir: /app/
+    build: ../
+    volumes:
+      - type: bind
+        source: ${PWD}/
+        target: /app/
+      # targetの場所は以下のコマンドで確認可能
+      # docker compose run --rm app gem env | grep '\- INSTALLATION DIRECTORY'
+      - type: volume
+        source: gem-home
+        target: /usr/local/bundle
+
+volumes:
+  gem-home:
