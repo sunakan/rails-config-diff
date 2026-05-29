@@ -1,5 +1,5 @@
 ## APIモードでのrails new
 
 ```sh
-bundle exec rails new . --api --skip-bundle --skip-git
+bundle exec rails new . --api --skip-bundle && rm -rf .git
 ```
