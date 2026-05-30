@@ -8,6 +8,9 @@ services:
       - type: bind
         source: ${PWD}/
         target: /app/
+      - type: bind
+        source: ${PWD}/../
+        target: /repo/
       # targetの場所は以下のコマンドで確認可能
       # docker compose run --rm app gem env | grep '\- INSTALLATION DIRECTORY'
       - type: volume
