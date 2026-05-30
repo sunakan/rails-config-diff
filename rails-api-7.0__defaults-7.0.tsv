@@ -197,6 +197,7 @@ active_storage.web_image_content_types[0]	"image/png"
 active_storage.web_image_content_types[1]	"image/jpeg"
 active_storage.web_image_content_types[2]	"image/jpg"
 active_storage.web_image_content_types[3]	"image/gif"
+active_support.cache_format_version	nil
 active_support.deprecation	:log
 active_support.disable_to_s_conversion	true
 active_support.disallowed_deprecation	:raise
@@ -207,6 +208,7 @@ active_support.key_generator_hash_digest_class	OpenSSL::Digest::SHA256
 active_support.remove_deprecated_time_with_zone_name	true
 active_support.use_authenticated_message_encryption	true
 active_support.use_rfc4122_namespaced_uuids	true
+active_support.utc_to_local_returns_utc_offset_times	true
 add_autoload_paths_to_load_path	true
 allow_concurrency	nil
 api_only	true
@@ -287,6 +289,7 @@ public_file_server.index_name	"index"
 railties_order[0]	:all
 rake_eager_load	false
 read_encrypted_secrets	false
+regexp.timeout	nil
 relative_url_root	nil
 reload_classes_only_on_change	true
 require_master_key	false

@@ -206,6 +206,7 @@ active_storage.video_preview_arguments	"-vf 'select=eq(n\\,0)+eq(key\\,1)+gt(sce
 active_storage.web_image_content_types[0]	"image/png"
 active_storage.web_image_content_types[1]	"image/jpeg"
 active_storage.web_image_content_types[2]	"image/gif"
+active_support.cache_format_version	nil
 active_support.deprecation	:log
 active_support.disallowed_deprecation	:raise
 active_support.disallowed_deprecation_warnings	[]
@@ -216,6 +217,7 @@ active_support.message_serializer	:json_allow_marshal
 active_support.raise_on_invalid_cache_expiration_time	true
 active_support.use_authenticated_message_encryption	true
 active_support.use_message_serializer_for_metadata	true
+active_support.utc_to_local_returns_utc_offset_times	true
 add_autoload_paths_to_load_path	false
 allow_concurrency	nil
 api_only	true
@@ -293,6 +295,7 @@ public_file_server.enabled	true
 public_file_server.index_name	"index"
 railties_order[0]	:all
 rake_eager_load	false
+regexp.timeout	nil
 relative_url_root	nil
 reload_classes_only_on_change	true
 require_master_key	false

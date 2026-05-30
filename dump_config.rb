@@ -94,6 +94,9 @@ end
   ["action_mailer.delivery_job", -> { ActionMailer::Base.delivery_job }],
   ["colorize_logging", -> { Rails.application.config.colorize_logging }],
   ["log_tags",         -> { Rails.application.config.log_tags }],
+  ["active_support.cache_format_version",              -> { Rails.application.config.active_support.cache_format_version }],
+  ["active_support.utc_to_local_returns_utc_offset_times", -> { DateAndTime::Compatibility.utc_to_local_returns_utc_offset_times }],
+  ["regexp.timeout",   -> { Regexp.timeout }],
 ].each do |key, fn|
   begin
     rows += flatten(fn.call, key)
