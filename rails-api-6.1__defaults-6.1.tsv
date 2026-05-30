@@ -241,7 +241,7 @@ i18n.railties_load_path[3]	#<Rails::Paths::Path @paths=["config/locales"], @curr
 i18n.railties_load_path[4]	#<Rails::Paths::Path @paths=["config/locales"], @current="config/locales", @root=#<Rails::Paths::Roo ...
 i18n.railties_load_path[5]	#<Rails::Paths::Path @paths=["config/locales"], @current="config/locales", @root=#<Rails::Paths::Roo ...
 javascript_path	"javascript"
-loaded_config_version	6.1
+loaded_config_version	"6.1"
 log_formatter	#<ActiveSupport::Logger::SimpleFormatter @datetime_format=nil>
 log_level	:debug
 log_tags	nil

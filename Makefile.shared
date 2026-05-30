@@ -9,10 +9,20 @@ test: ## test
 bash: ## appコンテナにbash
 	@docker compose run --rm app bash
 
+# バージョン系列の対応表（7.2→8.0のようなスキップがあるため手動管理）
+PREV_DEFAULTS_6.1 =
+PREV_DEFAULTS_7.0 = 6.1
+PREV_DEFAULTS_7.1 = 7.0
+PREV_DEFAULTS_7.2 = 7.1
+PREV_DEFAULTS_8.0 = 7.2
+PREV_DEFAULTS_8.1 = 8.0
+
 .PHONY: config
-config: ## 設定値一覧をTSVとして吐き出す
+config: ## 設定値一覧をTSVとして吐き出す(現バージョン+1つ前のdefaults)
 	$(eval RAILS_VERSION := $(shell docker compose run --rm app bash -c 'bundle exec rails -v | grep -oE "[0-9]+\.[0-9]+" | head -1'))
-	@docker compose run --rm app bash -c 'bundle exec rails runner /repo/dump_config.rb > /repo/rails-api-$(RAILS_VERSION).tsv'
+	$(eval PREV_VERSION  := $(PREV_DEFAULTS_$(RAILS_VERSION)))
+	@docker compose run --rm app bash -c 'RAILS_LOAD_DEFAULTS=$(RAILS_VERSION) bundle exec rails runner /repo/dump_config.rb > /repo/rails-api-$(RAILS_VERSION)__defaults-$(RAILS_VERSION).tsv'
+	@[ -z "$(PREV_VERSION)" ] || docker compose run --rm app bash -c 'RAILS_LOAD_DEFAULTS=$(PREV_VERSION) bundle exec rails runner /repo/dump_config.rb > /repo/rails-api-$(RAILS_VERSION)__defaults-$(PREV_VERSION).tsv'
 
 ################################################################################
 # Utility-Command help
